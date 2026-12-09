@@ -6,18 +6,28 @@
   <title>Orbita Live — Tracciamento satelliti in tempo reale</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-pill glass-surface">
       <a class="brand" href="index.html">
-        Orbita Live
-        <span>Osservatorio satellitare</span>
+        <span class="brand-mark" aria-hidden="true">►</span>
+        <span class="brand-text">
+          <strong>ORBITA LIVE</strong>
+          <small>SYS // OSSERVATORIO</small>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Navigazione principale">
         <a href="index.html" aria-current="page">Live ISS</a>
@@ -28,47 +38,77 @@
   </header>
 
   <main id="contenuto" class="container">
-    <section>
-      <p class="eyebrow">Monitoraggio orbitale in diretta</p>
+    <section class="hero">
+      <div class="industrial-tag">
+        <span class="tag-dot" aria-hidden="true"></span>
+        <span>► SYSTEM 00 // MONITORAGGIO ORBITALE</span>
+      </div>
       <h1>Segui la Stazione Spaziale Internazionale in tempo reale.</h1>
-      <p class="lead">Orbita Live raccoglie telemetria in diretta della ISS e un archivio strutturato sui principali satelliti scientifici, di osservazione terrestre e di navigazione in orbita attorno al nostro pianeta.</p>
+      <p class="lead">Telemetria in diretta della ISS e archivio strutturato sui principali satelliti scientifici, di osservazione terrestre e di navigazione in orbita.</p>
     </section>
 
     <section class="content-section" aria-labelledby="titolo-live">
-      <h2 id="titolo-live">Posizione attuale della ISS</h2>
+      <div class="section-head">
+        <span class="section-index" aria-hidden="true">01</span>
+        <h2 id="titolo-live">Posizione attuale della ISS</h2>
+      </div>
 
-      <div id="iss-status" class="status-box" role="status" aria-live="polite">
+      <div id="iss-status" class="status-box glass-surface" role="status" aria-live="polite">
         <p>Caricamento della telemetria orbitale in corso...</p>
       </div>
 
       <div id="iss-telemetry" class="telemetry-grid" hidden>
-        <article class="telemetry-card">
-          <p class="telemetry-label">Latitudine</p>
+        <article class="telemetry-card glass-surface glass-interactive">
+          <div class="card-meta">
+            <p class="telemetry-label">Latitudine</p>
+            <span class="card-index" aria-hidden="true">01</span>
+          </div>
           <p class="telemetry-value" id="iss-lat">—</p>
         </article>
-        <article class="telemetry-card">
-          <p class="telemetry-label">Longitudine</p>
+        <article class="telemetry-card glass-surface glass-interactive">
+          <div class="card-meta">
+            <p class="telemetry-label">Longitudine</p>
+            <span class="card-index" aria-hidden="true">02</span>
+          </div>
           <p class="telemetry-value" id="iss-lon">—</p>
         </article>
-        <article class="telemetry-card">
-          <p class="telemetry-label">Altitudine</p>
+        <article class="telemetry-card glass-surface glass-interactive">
+          <div class="card-meta">
+            <p class="telemetry-label">Altitudine</p>
+            <span class="card-index" aria-hidden="true">03</span>
+          </div>
           <p class="telemetry-value" id="iss-alt">—</p>
         </article>
-        <article class="telemetry-card">
-          <p class="telemetry-label">Velocità</p>
+        <article class="telemetry-card glass-surface glass-interactive">
+          <div class="card-meta">
+            <p class="telemetry-label">Velocità</p>
+            <span class="card-index" aria-hidden="true">04</span>
+          </div>
           <p class="telemetry-value" id="iss-vel">—</p>
         </article>
-        <article class="telemetry-card">
-          <p class="telemetry-label">Visibilità</p>
+        <article class="telemetry-card glass-surface glass-interactive">
+          <div class="card-meta">
+            <p class="telemetry-label">Visibilità</p>
+            <span class="card-index" aria-hidden="true">05</span>
+          </div>
           <p class="telemetry-value" id="iss-vis">—</p>
         </article>
-        <article class="telemetry-card">
-          <p class="telemetry-label">Aggiornamento</p>
+        <article class="telemetry-card glass-surface glass-interactive">
+          <div class="card-meta">
+            <p class="telemetry-label">Aggiornamento</p>
+            <span class="card-index" aria-hidden="true">06</span>
+          </div>
           <p class="telemetry-value" id="iss-updated">—</p>
         </article>
       </div>
 
-      <div id="iss-map" role="region" aria-label="Mappa interattiva con la posizione della Stazione Spaziale Internazionale"></div>
+      <div class="map-frame glass-surface">
+        <div class="map-hud glass-surface" aria-hidden="true">
+          <span class="hud-dot"></span>
+          <span>LIVE // NORAD 25544</span>
+        </div>
+        <div id="iss-map" role="region" aria-label="Mappa interattiva con la posizione della Stazione Spaziale Internazionale"></div>
+      </div>
 
       <p class="source-note">
         Fonte dati telemetria: <a href="https://wheretheiss.at/w/developer" target="_blank" rel="noopener noreferrer">Where The ISS At? API</a> (dati orbitali TLE di pubblico dominio). Mappa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> (ODbL).
@@ -76,25 +116,31 @@
     </section>
 
     <section class="content-section" aria-labelledby="titolo-esplora">
-      <h2 id="titolo-esplora">Esplora l'archivio</h2>
+      <div class="section-head">
+        <span class="section-index" aria-hidden="true">02</span>
+        <h2 id="titolo-esplora">Esplora l'archivio</h2>
+      </div>
       <div class="cards-grid">
-        <article class="card">
+        <article class="card glass-surface glass-interactive">
+          <span class="card-index" aria-hidden="true">MOD // 01</span>
           <h3>Catalogo satelliti</h3>
           <p>Consulta i principali satelliti operativi filtrati per missione, agenzia spaziale e fascia orbitale.</p>
-          <p><a href="satelliti.html">Apri il catalogo</a></p>
+          <p class="card-link-row"><a href="satelliti.html">Apri il catalogo →</a></p>
         </article>
-        <article class="card">
+        <article class="card glass-surface glass-interactive">
+          <span class="card-index" aria-hidden="true">MOD // 02</span>
           <h3>Orbite e galleria</h3>
           <p>Scopri le differenze tra orbite LEO, MEO e GEO e guarda la galleria fotografica dallo spazio.</p>
-          <p><a href="orbite.html">Scopri le orbite</a></p>
+          <p class="card-link-row"><a href="orbite.html">Scopri le orbite →</a></p>
         </article>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>Orbita Live · Progetto d'esame Ipermedia e AI · Dati e immagini con fonti indicate.</p>
+    <div class="container footer-inner">
+      <p>ORBITA LIVE // Progetto d'esame Ipermedia e AI</p>
+      <p>Fonti e licenze indicate nelle singole sezioni.</p>
     </div>
   </footer>
 

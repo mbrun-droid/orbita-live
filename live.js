@@ -140,3 +140,11 @@ async function aggiornaISS() {
 
 aggiornaISS();
 setInterval(aggiornaISS, FETCH_INTERVAL);
+// Reflet spéculaire Liquid Glass réactif au curseur
+document.querySelectorAll('.glass-interactive').forEach((card) => {
+  card.addEventListener('pointermove', (event) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  });
+});
