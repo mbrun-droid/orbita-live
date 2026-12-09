@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogo satelliti — Orbita Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-horizon"></div>
+    <div class="ambient-orb orb-coral"></div>
+    <div class="ambient-orb orb-cobalt"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="hud-reticle">
+      <div class="reticle-ring ring-outer"></div>
+      <div class="reticle-ring ring-inner"></div>
+      <div class="reticle-axis axis-x"></div>
+      <div class="reticle-axis axis-y"></div>
+      <span class="reticle-dots dots-left"></span>
+      <span class="reticle-dots dots-right"></span>
+      <span class="reticle-code code-tl">00 // 02</span>
+      <span class="reticle-code code-tr">► ARCHIVIO DB</span>
+    </div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+  <header class="site-header">
+    <div class="header-pill glass-surface">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">►</span>
+        <span class="brand-text">
+          <strong>ORBITA LIVE</strong>
+          <small>SYS // 25544</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navigazione principale">
+        <a href="index.html">Live ISS</a>
+        <a href="satelliti.html" aria-current="page">Catalogo satelliti</a>
+        <a href="orbite.html">Orbite e galleria</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto" class="container">
+    <section class="hero">
+      <div class="industrial-bar">
+        <span class="industrial-tag glass-surface">
+          <span class="tag-dot" aria-hidden="true"></span>
+          <span>► 02 // DATABASE SUPABASE</span>
+        </span>
+        <span class="industrial-coords" aria-hidden="true">LEO · MEO · GEO</span>
+      </div>
+      <h1>Catalogo dei principali satelliti in orbita.</h1>
+      <p class="lead">Archivio dinamico collegato al database relazionale: filtra le missioni per fascia orbitale, ambito operativo o nome del satellite.</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="titolo-filtri">
+      <div class="section-head">
+        <span class="section-index" aria-hidden="true">► 01</span>
+        <h2 id="titolo-filtri">Filtri e ricerca</h2>
+        <span class="section-dots" aria-hidden="true">⋮</span>
+      </div>
+
+      <div class="filter-panel glass-surface">
+        <div class="filter-group">
+          <span class="filter-label" id="label-orbite">Fascia orbitale</span>
+          <div class="filter-pills" role="group" aria-labelledby="label-orbite">
+            <button type="button" class="pill-btn" data-orbita="TUTTE" aria-pressed="true">Tutte</button>
+            <button type="button" class="pill-btn" data-orbita="LEO" aria-pressed="false">LEO</button>
+            <button type="button" class="pill-btn" data-orbita="MEO" aria-pressed="false">MEO</button>
+            <button type="button" class="pill-btn" data-orbita="GEO" aria-pressed="false">GEO</button>
+          </div>
+        </div>
+
+        <div class="filter-controls">
+          <div class="control-field">
+            <label class="filter-label" for="filtro-missione">Missione</label>
+            <select id="filtro-missione" class="glass-input">
+              <option value="TUTTE">Tutte le missioni</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label class="filter-label" for="filtro-ricerca">Cerca per nome o agenzia</label>
+            <input id="filtro-ricerca" type="search" class="glass-input" placeholder="Es. Hubble, ESA, Sentinel...">
+          </div>
+        </div>
+
+        <p id="sat-count" class="filter-count" aria-live="polite">In attesa dei dati...</p>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="titolo-elenco">
+      <div class="section-head">
+        <span class="section-index" aria-hidden="true">► 02</span>
+        <h2 id="titolo-elenco">Satelliti registrati</h2>
+        <span class="section-dots" aria-hidden="true">⋮</span>
+      </div>
+
+      <!-- État 1 & 4 : Chargement / Erreur -->
+      <div id="sat-status" class="status-box glass-surface" role="status" aria-live="polite">
+        <p>Caricamento del catalogo satelliti dal database...</p>
+      </div>
+
+      <!-- État 3 : Aucun résultat -->
+      <div id="sat-empty" class="status-box glass-surface" hidden>
+        <p><strong>Nessun satellite corrisponde ai filtri selezionati.</strong></p>
+        <button type="button" id="btn-reset-filtri" class="pill-btn reset-btn">Ripristina tutti i filtri</button>
+      </div>
+
+      <!-- État 2 : Données chargées -->
+      <div id="sat-grid" class="catalog-grid" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>► ORBITA LIVE // Progetto d'esame Ipermedia e AI</p>
+      <p>Dati gestiti tramite Supabase · Fonti immagini indicate su ogni scheda.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="database.js"></script>
+  <script src="satelliti.js"></script>
+</body>
+</html>
