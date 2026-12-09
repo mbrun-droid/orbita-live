@@ -1,19 +1,20 @@
-const SUPABASE_URL = 'https://qwnhhpqnobrzxmpxcdqo.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://qwnhhpqnobrzxmpxcdqo.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_ONWhq-sNuEmA2GH8LmWaTQ_i3jMSHKk';
 
+let supabaseClient = null;
+
 function getSupabaseClient() {
-  if (
-    SUPABASE_URL.includes('https://qwnhhpqnobrzxmpxcdqo.supabase.co/rest/v1/') ||
-    SUPABASE_ANON_KEY.includes('sb_publishable_ONWhq-sNuEmA2GH8LmWaTQ_i3jMSHKk')
-  ) {
+  if (!window.supabase) {
+    throw new Error('Libreria Supabase non caricata.');
+  }
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
     throw new Error('Configurazione Supabase mancante in database.js');
   }
-  return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  if (!supabaseClient) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+  return supabaseClient;
 }
-
-const db = window.supabase && !SUPABASE_URL.includes('https://qwnhhpqnobrzxmpxcdqo.supabase.co/rest/v1/')
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-  : null;
 
 // Sécurisation du texte issu de la base de données
 function escapeHtml(value) {
