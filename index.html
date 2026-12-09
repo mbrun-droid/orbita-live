@@ -11,10 +11,22 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Fond noir + Orbes chromatiques + Halo OCTO + Réticule industriel blanc + Grain -->
   <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-horizon"></div>
+    <div class="ambient-orb orb-coral"></div>
+    <div class="ambient-orb orb-cobalt"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="hud-reticle">
+      <div class="reticle-ring ring-outer"></div>
+      <div class="reticle-ring ring-inner"></div>
+      <div class="reticle-axis axis-x"></div>
+      <div class="reticle-axis axis-y"></div>
+      <span class="reticle-dots dots-left"></span>
+      <span class="reticle-dots dots-right"></span>
+      <span class="reticle-code code-tl">00 // 01</span>
+      <span class="reticle-code code-tr">► ORBITAL SYS</span>
+    </div>
     <div class="ambient-grain"></div>
   </div>
 
@@ -26,7 +38,7 @@
         <span class="brand-mark" aria-hidden="true">►</span>
         <span class="brand-text">
           <strong>ORBITA LIVE</strong>
-          <small>SYS // OSSERVATORIO</small>
+          <small>SYS // 25544</small>
         </span>
       </a>
       <nav class="site-nav" aria-label="Navigazione principale">
@@ -39,18 +51,22 @@
 
   <main id="contenuto" class="container">
     <section class="hero">
-      <div class="industrial-tag">
-        <span class="tag-dot" aria-hidden="true"></span>
-        <span>► SYSTEM 00 // MONITORAGGIO ORBITALE</span>
+      <div class="industrial-bar">
+        <span class="industrial-tag glass-surface">
+          <span class="tag-dot" aria-hidden="true"></span>
+          <span>► 00 // SYSTEM MONITORAGGIO</span>
+        </span>
+        <span class="industrial-coords" aria-hidden="true">LEO · 400 KM · LIVE FEED</span>
       </div>
       <h1>Segui la Stazione Spaziale Internazionale in tempo reale.</h1>
-      <p class="lead">Telemetria in diretta della ISS e archivio strutturato sui principali satelliti scientifici, di osservazione terrestre e di navigazione in orbita.</p>
+      <p class="lead">Telemetria in diretta della ISS e archivio strutturato sui principali satelliti scientifici, di osservazione terrestre e di navigazione in orbita attorno al nostro pianeta.</p>
     </section>
 
     <section class="content-section" aria-labelledby="titolo-live">
       <div class="section-head">
-        <span class="section-index" aria-hidden="true">01</span>
+        <span class="section-index" aria-hidden="true">► 01</span>
         <h2 id="titolo-live">Posizione attuale della ISS</h2>
+        <span class="section-dots" aria-hidden="true">⋮</span>
       </div>
 
       <div id="iss-status" class="status-box glass-surface" role="status" aria-live="polite">
@@ -60,42 +76,42 @@
       <div id="iss-telemetry" class="telemetry-grid" hidden>
         <article class="telemetry-card glass-surface glass-interactive">
           <div class="card-meta">
-            <p class="telemetry-label">Latitudine</p>
+            <p class="telemetry-label">► Latitudine</p>
             <span class="card-index" aria-hidden="true">01</span>
           </div>
           <p class="telemetry-value" id="iss-lat">—</p>
         </article>
         <article class="telemetry-card glass-surface glass-interactive">
           <div class="card-meta">
-            <p class="telemetry-label">Longitudine</p>
+            <p class="telemetry-label">► Longitudine</p>
             <span class="card-index" aria-hidden="true">02</span>
           </div>
           <p class="telemetry-value" id="iss-lon">—</p>
         </article>
         <article class="telemetry-card glass-surface glass-interactive">
           <div class="card-meta">
-            <p class="telemetry-label">Altitudine</p>
+            <p class="telemetry-label">► Altitudine</p>
             <span class="card-index" aria-hidden="true">03</span>
           </div>
           <p class="telemetry-value" id="iss-alt">—</p>
         </article>
         <article class="telemetry-card glass-surface glass-interactive">
           <div class="card-meta">
-            <p class="telemetry-label">Velocità</p>
+            <p class="telemetry-label">► Velocità</p>
             <span class="card-index" aria-hidden="true">04</span>
           </div>
           <p class="telemetry-value" id="iss-vel">—</p>
         </article>
         <article class="telemetry-card glass-surface glass-interactive">
           <div class="card-meta">
-            <p class="telemetry-label">Visibilità</p>
+            <p class="telemetry-label">► Visibilità</p>
             <span class="card-index" aria-hidden="true">05</span>
           </div>
           <p class="telemetry-value" id="iss-vis">—</p>
         </article>
         <article class="telemetry-card glass-surface glass-interactive">
           <div class="card-meta">
-            <p class="telemetry-label">Aggiornamento</p>
+            <p class="telemetry-label">► Aggiornamento</p>
             <span class="card-index" aria-hidden="true">06</span>
           </div>
           <p class="telemetry-value" id="iss-updated">—</p>
@@ -117,18 +133,19 @@
 
     <section class="content-section" aria-labelledby="titolo-esplora">
       <div class="section-head">
-        <span class="section-index" aria-hidden="true">02</span>
+        <span class="section-index" aria-hidden="true">► 02</span>
         <h2 id="titolo-esplora">Esplora l'archivio</h2>
+        <span class="section-dots" aria-hidden="true">⋮</span>
       </div>
       <div class="cards-grid">
         <article class="card glass-surface glass-interactive">
-          <span class="card-index" aria-hidden="true">MOD // 01</span>
+          <span class="card-index" aria-hidden="true">► MOD // 01</span>
           <h3>Catalogo satelliti</h3>
           <p>Consulta i principali satelliti operativi filtrati per missione, agenzia spaziale e fascia orbitale.</p>
           <p class="card-link-row"><a href="satelliti.html">Apri il catalogo →</a></p>
         </article>
         <article class="card glass-surface glass-interactive">
-          <span class="card-index" aria-hidden="true">MOD // 02</span>
+          <span class="card-index" aria-hidden="true">► MOD // 02</span>
           <h3>Orbite e galleria</h3>
           <p>Scopri le differenze tra orbite LEO, MEO e GEO e guarda la galleria fotografica dallo spazio.</p>
           <p class="card-link-row"><a href="orbite.html">Scopri le orbite →</a></p>
@@ -139,7 +156,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>ORBITA LIVE // Progetto d'esame Ipermedia e AI</p>
+      <p>► ORBITA LIVE // Progetto d'esame Ipermedia e AI</p>
       <p>Fonti e licenze indicate nelle singole sezioni.</p>
     </div>
   </footer>
