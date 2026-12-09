@@ -1007,3 +1007,170 @@ h2 {
   font-size: 0.74rem;
   color: rgba(255, 255, 255, 0.58);
 }
+/* =========================================================
+   PAGE ORBITE & GALLERIA SWIPER.JS
+   ========================================================= */
+.orbite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.35rem;
+}
+
+.orbit-card {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbit-card:hover {
+  transform: translateY(-4px);
+}
+
+.orbit-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(circle at 30% 30%, rgba(132, 68, 255, 0.28), rgba(8, 10, 16, 0.94));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.orbit-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.orbit-media.is-placeholder::after,
+.slide-media.is-placeholder::after {
+  content: attr(data-fallback);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.orbit-body {
+  padding: 1.45rem 1.55rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.orbit-body h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.orbit-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  padding: 1rem 0;
+  margin: auto 0 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.orbit-specs .spec-wide {
+  grid-column: 1 / -1;
+}
+
+.orbit-specs dt {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.orbit-specs dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* Carrousel Swiper.js Liquid Glass */
+.gallery-frame {
+  border-radius: var(--radius-map);
+  padding: 1.25rem 1.25rem 2.75rem;
+}
+
+.space-swiper {
+  padding-bottom: 2.25rem;
+}
+
+.slide-figure {
+  margin: 0;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #07090e;
+}
+
+.slide-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: radial-gradient(circle at 70% 25%, rgba(78, 165, 204, 0.30), rgba(6, 8, 14, 0.96));
+  overflow: hidden;
+}
+
+.slide-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-caption {
+  padding: 1.15rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.slide-caption-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.slide-caption h3 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin: 0 0 0.45rem;
+}
+
+.gallery-nav {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  color: #ffffff;
+  top: 40%;
+}
+
+.gallery-nav::after {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.space-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.42);
+  opacity: 1;
+}
+
+.space-swiper .swiper-pagination-bullet-active {
+  background: #ffffff;
+  box-shadow: 0 0 10px var(--accent);
+}
