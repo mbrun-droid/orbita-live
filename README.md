@@ -19,8 +19,8 @@ Sito web statico e dinamico dedicato al tracciamento in tempo reale della Stazio
 
 Interfaccia sviluppata a partire dal moodboard di progetto (`progettazione/moodboard.pdf`):
 
-* Sfondo nero assoluto con sfere cromatiche sfocate, texture grain e reticolo tecnico bianco di ispirazione industriale.
-* Superfici traslucide **Liquid Glass** con bordi prismatici e riflessi reattivi al puntatore.
+* Sfondo scorrevole dal nero assoluto in alto fino a un bagliore atmosferico blu/bianco in basso (effetto luce terrestre vista dalla ISS), abbinato a un grain fotografico in modalità `overlay` e a un reticolo tecnico bianco di ispirazione industriale.
+* Superfici traslucide **Liquid Glass** neutre per le schede e pulsanti a pillola con riflessi speculari, grain interno e sfumature fredde ispirate allo spazio.
 * Tipografia unica **Inter** (Google Fonts) con gerarchia minimale e alto contrasto.
 
 ---
