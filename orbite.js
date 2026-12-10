@@ -257,7 +257,7 @@ function inizializzaSwiperECursore() {
     const localX = Math.max(first, Math.min(last, clientX - scrubberRect.left));
     const rawIndex = (localX - first) / step;
     const nearest = Math.round(rawIndex);
-    const delta = rawIndex - nearest; // compris entre -0.5 et +0.5
+    const delta = rawIndex - nearest;
 
     // Courbe non linéaire : retenue forte sur le cran, relâchement au milieu
     const magneticOffset = Math.sign(delta) * 0.5 * Math.pow(Math.abs(delta) * 2, 2.4);
@@ -294,20 +294,24 @@ function inizializzaSwiperECursore() {
   scrubber.addEventListener('pointerup', endDrag);
   scrubber.addEventListener('pointercancel', endDrag);
 
-  // Accessibilité clavier directement sur la barre
+  // Accessibilité clavier directement sur la barre (sans double déclenchement Swiper)
   scrubber.addEventListener('keydown', (event) => {
     const maxIndex = getTotalStops() - 1;
     if (event.key === 'ArrowRight') {
       event.preventDefault();
+      event.stopPropagation();
       swiper.slideTo(Math.min(maxIndex, swiper.activeIndex + 1));
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
+      event.stopPropagation();
       swiper.slideTo(Math.max(0, swiper.activeIndex - 1));
     } else if (event.key === 'Home') {
       event.preventDefault();
+      event.stopPropagation();
       swiper.slideTo(0);
     } else if (event.key === 'End') {
       event.preventDefault();
+      event.stopPropagation();
       swiper.slideTo(maxIndex);
     }
   });
