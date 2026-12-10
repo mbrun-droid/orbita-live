@@ -2,6 +2,9 @@ const orbiteStatus = document.getElementById('orbite-status');
 const orbiteGrid = document.getElementById('orbite-grid');
 const galleryShell = document.getElementById('gallery-shell');
 const galleryWrapper = document.getElementById('gallery-wrapper');
+const scrubber = document.getElementById('gallery-scrubber');
+const scrubberDots = document.getElementById('scrubber-dots');
+const scrubberThumb = document.getElementById('scrubber-thumb');
 
 async function caricaOrbiteEGalleria() {
   try {
@@ -29,7 +32,7 @@ async function caricaOrbiteEGalleria() {
     orbiteGrid.hidden = false;
     galleryShell.hidden = false;
 
-    inizializzaSwiper();
+    inizializzaSwiperECursore();
   } catch (errore) {
     orbiteGrid.hidden = true;
     galleryShell.hidden = true;
@@ -166,22 +169,14 @@ function attivaPlaceholderImmagini(container, selector) {
   });
 }
 
-function inizializzaSwiper() {
-  new Swiper('.space-swiper', {
+function inizializzaSwiperECursore() {
+  const swiper = new Swiper('.space-swiper', {
     slidesPerView: 1,
     spaceBetween: 20,
-    loop: true,
+    loop: false,
     grabCursor: true,
     keyboard: {
       enabled: true
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      clickable: true
-    },
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev'
     },
     breakpoints: {
       960: {
@@ -190,6 +185,150 @@ function inizializzaSwiper() {
       }
     }
   });
+
+  let dotElements = [];
+  let isDragging = false;
+  let lastIndex = 0;
+
+  function getTotalStops() {
+    return Math.max(1, swiper.snapGrid.length);
+  }
+
+  function buildDots() {
+    const count = getTotalStops();
+    scrubberDots.innerHTML = '';
+    dotElements = [];
+
+    for (let i = 0; i < count; i += 1) {
+      const dot = document.createElement('span');
+      dot.className = 'scrubber-dot';
+      scrubberDots.appendChild(dot);
+      dotElements.push(dot);
+    }
+
+    scrubber.setAttribute('aria-valuemax', String(count));
+    syncToIndex(swiper.activeIndex);
+  }
+
+  function getGeometry() {
+    const scrubberRect = scrubber.getBoundingClientRect();
+    const thumbWidth = scrubberThumb.offsetWidth || 34;
+    const centers = dotElements.map((dot) => {
+      const rect = dot.getBoundingClientRect();
+      return rect.left - scrubberRect.left + rect.width / 2;
+    });
+    return { scrubberRect, thumbWidth, centers };
+  }
+
+  function setThumbCenter(centerX, thumbWidth) {
+    scrubberThumb.style.setProperty('--thumb-x', `${centerX - thumbWidth / 2}px`);
+  }
+
+  function updateActiveState(index) {
+    dotElements.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === index);
+    });
+    scrubber.setAttribute('aria-valuenow', String(index + 1));
+  }
+
+  function syncToIndex(index) {
+    const count = dotElements.length;
+    if (!count) return;
+    const clamped = Math.max(0, Math.min(count - 1, index));
+    lastIndex = clamped;
+    updateActiveState(clamped);
+
+    const { centers, thumbWidth } = getGeometry();
+    if (centers[clamped] !== undefined) {
+      setThumbCenter(centers[clamped], thumbWidth);
+    }
+  }
+
+  // Résistance magnétique virtuelle autour de chaque point
+  function handleDrag(clientX) {
+    const { scrubberRect, thumbWidth, centers } = getGeometry();
+    const count = centers.length;
+    if (count <= 1) return;
+
+    const first = centers[0];
+    const last = centers[count - 1];
+    const step = (last - first) / (count - 1);
+
+    const localX = Math.max(first, Math.min(last, clientX - scrubberRect.left));
+    const rawIndex = (localX - first) / step;
+    const nearest = Math.round(rawIndex);
+    const delta = rawIndex - nearest; // compris entre -0.5 et +0.5
+
+    // Courbe non linéaire : retenue forte sur le cran, relâchement au milieu
+    const magneticOffset = Math.sign(delta) * 0.5 * Math.pow(Math.abs(delta) * 2, 2.4);
+    const visualCenter = first + (nearest + magneticOffset) * step;
+
+    setThumbCenter(visualCenter, thumbWidth);
+
+    if (nearest !== lastIndex) {
+      lastIndex = nearest;
+      updateActiveState(nearest);
+      swiper.slideTo(nearest, 320);
+    }
+  }
+
+  scrubber.addEventListener('pointerdown', (event) => {
+    isDragging = true;
+    scrubber.classList.add('is-dragging');
+    scrubber.setPointerCapture(event.pointerId);
+    handleDrag(event.clientX);
+  });
+
+  scrubber.addEventListener('pointermove', (event) => {
+    if (!isDragging) return;
+    handleDrag(event.clientX);
+  });
+
+  function endDrag() {
+    if (!isDragging) return;
+    isDragging = false;
+    scrubber.classList.remove('is-dragging');
+    syncToIndex(lastIndex);
+  }
+
+  scrubber.addEventListener('pointerup', endDrag);
+  scrubber.addEventListener('pointercancel', endDrag);
+
+  // Accessibilité clavier directement sur la barre
+  scrubber.addEventListener('keydown', (event) => {
+    const maxIndex = getTotalStops() - 1;
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      swiper.slideTo(Math.min(maxIndex, swiper.activeIndex + 1));
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      swiper.slideTo(Math.max(0, swiper.activeIndex - 1));
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      swiper.slideTo(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      swiper.slideTo(maxIndex);
+    }
+  });
+
+  swiper.on('slideChange', () => {
+    if (!isDragging) {
+      syncToIndex(swiper.activeIndex);
+    }
+  });
+
+  swiper.on('snapGridLengthChange', () => {
+    buildDots();
+  });
+
+  window.addEventListener('resize', () => {
+    if (!isDragging) {
+      syncToIndex(swiper.activeIndex);
+    }
+  });
+
+  requestAnimationFrame(buildDots);
 }
 
 attivaEffettoVetro();

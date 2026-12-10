@@ -85,14 +85,27 @@
       <div id="gallery-shell" class="gallery-frame glass-surface" hidden>
         <div class="swiper space-swiper" aria-label="Galleria fotografica dei satelliti e delle orbite">
           <div id="gallery-wrapper" class="swiper-wrapper"></div>
-          <div class="swiper-pagination"></div>
-          <button type="button" class="swiper-button-prev gallery-nav glass-surface" aria-label="Immagine precedente"></button>
-          <button type="button" class="swiper-button-next gallery-nav glass-surface" aria-label="Immagine successiva"></button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <div
+            id="gallery-scrubber"
+            class="glass-scrubber glass-surface"
+            role="slider"
+            tabindex="0"
+            aria-label="Seleziona immagine nella galleria"
+            aria-valuemin="1"
+            aria-valuemax="1"
+            aria-valuenow="1"
+          >
+            <div id="scrubber-dots" class="scrubber-dots" aria-hidden="true"></div>
+            <div id="scrubber-thumb" class="scrubber-thumb glass-surface" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
 
       <p class="source-note">
-        Navigazione supportata tramite frecce, trascinamento touch/trackpad e tastiera (tasti freccia sinistra/destra). Tutte le fonti e licenze sono indicate in didascalia.
+        Navigazione supportata tramite cursore scorrevole, trascinamento touch/trackpad e tastiera (tasti freccia sinistra/destra). Tutte le fonti e licenze sono indicate in didascalia.
       </p>
     </section>
   </main>
@@ -100,7 +113,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>► ORBITA LIVE // Progetto d'esame Ipermedia e AI</p>
-      <p>Archivio orbitali tramite Supabase · Galleria realizzata con Swiper.js.</p>
+      <p>Archivio orbitale tramite Supabase · Galleria realizzata con Swiper.js.</p>
     </div>
   </footer>
 
