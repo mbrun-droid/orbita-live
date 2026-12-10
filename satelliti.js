@@ -9,6 +9,7 @@ const orbitButtons = document.querySelectorAll('.pill-btn[data-orbita]');
 
 let tuttiSatelliti = [];
 let orbitaSelezionata = 'TUTTE';
+let caricamentoFallito = false;
 
 async function caricaSatelliti() {
   try {
@@ -30,6 +31,7 @@ async function caricaSatelliti() {
     satStatus.classList.remove('is-error');
     applicaFiltri();
   } catch (errore) {
+    caricamentoFallito = true;
     satGrid.hidden = true;
     satEmpty.hidden = true;
     satStatus.hidden = false;
@@ -52,6 +54,8 @@ function popolaSelectMissioni(elenco) {
 }
 
 function applicaFiltri() {
+  if (caricamentoFallito) return;
+
   const missione = selectMissione.value;
   const testo = inputRicerca.value.trim().toLowerCase();
 
@@ -136,7 +140,6 @@ function renderSatelliti(elenco) {
     })
     .join('');
 
-  // Gestion propre en attendant l'ajout des fichiers image dans assets/
   satGrid.querySelectorAll('.sat-media').forEach((box) => {
     const img = box.querySelector('img');
     if (!img) {
